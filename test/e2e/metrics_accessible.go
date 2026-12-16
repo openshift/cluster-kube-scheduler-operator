@@ -54,7 +54,7 @@ func testMetricsAccessible(t testing.TB) {
 	} {
 		var response model.Value
 		err = wait.PollImmediate(time.Second*1, time.Minute*3, func() (bool, error) {
-			response, _, err = prometheusClient.Query(ctx, metric, time.Now())
+			response, _, _, err = prometheusClient.Query(ctx, metric, time.Now())
 			if err != nil {
 				return false, fmt.Errorf("error querying prometheus: %v", err)
 			}
