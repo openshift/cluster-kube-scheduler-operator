@@ -45,6 +45,8 @@ spec:
           memory: 50Mi
       terminationMessagePolicy: FallbackToLogsOnError
       imagePullPolicy: IfNotPresent
+      securityContext:
+        readOnlyRootFilesystem: true
   containers:
     - name: kube-scheduler
       image: CaptainAmerica
